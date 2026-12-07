@@ -23,17 +23,5 @@ jobs:
       - name: Shell script syntax check
         run: bash -n install.sh uninstall.sh scripts/run-daemon.sh
 
-      - name: Verify package imports parse (no runtime deps needed)
-        run: |
-          python - <<'EOF'
-          import ast, pathlib, sys
-          bad = []
-          for p in pathlib.Path("src/anagnost").glob("*.py"):
-              try:
-                  ast.parse(p.read_text())
-              except SyntaxError as e:
-                  bad.append(f"{p}: {e}")
-          if bad:
-              print("\n".join(bad)); sys.exit(1)
-          print("AST parse OK for", len(list(pathlib.Path('src/anagnost').glob('*.py'))), "files")
-          EOF
+      - name: AST parse check
+        run: python scripts/ast_check.py
