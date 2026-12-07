@@ -1,0 +1,29 @@
+[project]
+name = "kokoro-speak"
+version = "1.0.0"
+description = "Mac-like speak-selection for Linux, powered by Kokoro-82M ONNX"
+readme = "README.md"
+requires-python = ">=3.10,<3.14"
+license = { text = "MIT" }
+dependencies = [
+    "kokoro-onnx==0.5.0",
+    "sounddevice==0.5.5",
+    "numpy==2.5.1",
+    "nvidia-ml-py>=12",
+]
+
+[project.optional-dependencies]
+cuda = [
+    "onnxruntime-gpu==1.27.0",
+    "nvidia-cuda-runtime>=13.3",
+    "nvidia-cudnn-cu13>=9.24",
+    "nvidia-cublas>=13.6",
+    "nvidia-cufft>=12.3",
+    "nvidia-curand>=10.4",
+    "nvidia-nvjitlink>=13.3",
+    "nvidia-cuda-nvrtc>=13.3",
+]
+cpu = ["onnxruntime==1.27.0"]
+
+[project.scripts]
+speak-selection = "kokoro_speak.client:main"

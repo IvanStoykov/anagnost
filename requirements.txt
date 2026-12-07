@@ -1,0 +1,6 @@
+# Core deps (CPU-only machines)
+kokoro-onnx==0.5.0
+onnxruntime==1.27.0
+sounddevice==0.5.5
+numpy==2.5.1
+nvidia-ml-py>=12

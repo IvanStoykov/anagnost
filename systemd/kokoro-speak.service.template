@@ -1,0 +1,13 @@
+[Unit]
+Description=Kokoro Speak TTS daemon (Mac-like speak selection)
+After=default.target
+
+[Service]
+Type=simple
+ExecStart=__REPO__/scripts/run-daemon.sh
+Restart=on-failure
+RestartSec=2
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=default.target

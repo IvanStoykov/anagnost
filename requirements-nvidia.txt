@@ -1,0 +1,14 @@
+# NVIDIA machines: onnxruntime-gpu + CUDA 13 runtime wheels.
+# The daemon's run-daemon.sh puts these wheels' lib/ dirs on LD_LIBRARY_PATH.
+kokoro-onnx==0.5.0
+onnxruntime-gpu==1.27.0
+sounddevice==0.5.5
+numpy==2.5.1
+nvidia-ml-py>=12
+nvidia-cuda-runtime>=13.3
+nvidia-cudnn-cu13>=9.24
+nvidia-cublas>=13.6
+nvidia-cufft>=12.3
+nvidia-curand>=10.4
+nvidia-nvjitlink>=13.3
+nvidia-cuda-nvrtc>=13.3
