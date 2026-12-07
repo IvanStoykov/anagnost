@@ -6,8 +6,15 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  syntax:
+  lint:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -18,10 +25,15 @@ jobs:
           python-version: "3.12"
 
       - name: Python syntax check
-        run: python -m py_compile src/anagnost/*.py scripts/keybinding.py
+        run: python -m compileall -q src scripts
+
+      - name: Ruff (errors, undefined names, unused imports)
+        run: |
+          pip install ruff
+          ruff check --select E9,F .
 
       - name: Shell script syntax check
-        run: bash -n install.sh uninstall.sh scripts/run-daemon.sh
+        run: git ls-files '*.sh' | xargs bash -n
 
-      - name: AST parse check
-        run: python scripts/ast_check.py
+      - name: ShellCheck
+        run: git ls-files '*.sh' | xargs shellcheck --severity=warning

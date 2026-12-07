@@ -17,7 +17,6 @@ from __future__ import annotations
 import fcntl
 import json
 import os
-import queue
 import signal
 import socket
 import subprocess
@@ -32,8 +31,6 @@ from . import __version__
 from .audio import AudioEngine
 from .chunker import PAUSE_MARKER, clean_text, split_chunks
 from .config import (
-    AUTO_PATH,
-    CONFIG_PATH,
     MODEL_FP16,
     MODEL_FP32,
     SAMPLE_RATE,

@@ -18,7 +18,6 @@ import gc
 import time
 from typing import Callable
 
-import numpy as np
 
 from .config import (
     MODEL_FP16,
