@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Kokoro Speak installer — sets up everything, then calibrates for this machine.
+# Anagnost installer — sets up everything, then calibrates for this machine.
 #
 #   ./install.sh                      full install + benchmark
 #   ./install.sh --skip-calibrate     skip the benchmark (defaults are safe)
@@ -11,11 +11,11 @@
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SHARE="${KOKORO_SPEAK_HOME:-${HOME}/.local/share/kokoro-speak}"
-CONFIG_DIR="${HOME}/.config/kokoro-speak"
+SHARE="${ANAGNOST_HOME:-${HOME}/.local/share/anagnost}"
+CONFIG_DIR="${HOME}/.config/anagnost"
 BIN_DIR="${HOME}/.local/bin"
 UNIT_DIR="${HOME}/.config/systemd/user"
-UNIT="kokoro-speak.service"
+UNIT="anagnost.service"
 MODELS_DIR="${SHARE}/models"
 VENV="${SHARE}/.venv"
 
@@ -133,12 +133,12 @@ if [[ "$WITH_INT8" == 1 ]]; then
 fi
 
 # --- 5. client ---------------------------------------------------------------
-chmod +x "${REPO}/src/kokoro_speak/client.py"
-ln -sfn "${REPO}/src/kokoro_speak/client.py" "${BIN_DIR}/speak-selection"
-log "client: ${BIN_DIR}/speak-selection"
+chmod +x "${REPO}/src/anagnost/client.py"
+ln -sfn "${REPO}/src/anagnost/client.py" "${BIN_DIR}/anagnost"
+log "client: ${BIN_DIR}/anagnost"
 
 # --- 6. systemd user service ---------------------------------------------------
-sed "s|__REPO__|${REPO}|g" "${REPO}/systemd/kokoro-speak.service.template" \
+sed "s|__REPO__|${REPO}|g" "${REPO}/systemd/anagnost.service.template" \
   > "${UNIT_DIR}/${UNIT}"
 systemctl --user daemon-reload
 systemctl --user enable --now "$UNIT"
@@ -149,7 +149,7 @@ if [[ "$DO_KEYBINDING" == 1 ]]; then
   if [[ "${XDG_SESSION_TYPE:-}" == "wayland" ]]; then
     warn "Wayland: GNOME custom keybindings work, but selection reading needs wl-clipboard"
   fi
-  /usr/bin/python3 "${REPO}/scripts/keybinding.py" add "${BIN_DIR}/speak-selection"
+  /usr/bin/python3 "${REPO}/scripts/keybinding.py" add "${BIN_DIR}/anagnost"
 fi
 
 # --- 8. wireplumber ----------------------------------------------------------------
@@ -167,23 +167,23 @@ fi
 # --- 9. wait for daemon, then calibrate ---------------------------------------------
 log "waiting for daemon"
 for _ in $(seq 1 150); do
-  "${BIN_DIR}/speak-selection" status >/dev/null 2>&1 && break
+  "${BIN_DIR}/anagnost" status >/dev/null 2>&1 && break
   sleep 0.2
 done
 
 if [[ "$DO_CALIBRATE" == 1 ]]; then
-  "${BIN_DIR}/speak-selection" calibrate || warn "calibration failed; safe defaults in use"
+  "${BIN_DIR}/anagnost" calibrate || warn "calibration failed; safe defaults in use"
   systemctl --user restart "$UNIT"
 fi
 
 cat <<EOF
 
-$(printf '\033[1;32m')Kokoro Speak installed.$(printf '\033[0m')
+$(printf '\033[1;32m')Anagnost installed.$(printf '\033[0m')
 
   Highlight text and press Ctrl+Escape — it reads. Press again to stop.
   The floating bar controls pause, sentence skip, speed, and voice.
 
-  Optional CLI: speak-selection status | calibrate | ui | stop
+  Optional CLI: anagnost status | calibrate | ui | stop
   Logs:         journalctl --user -u ${UNIT} -f
   Uninstall:    ${REPO}/uninstall.sh
 EOF

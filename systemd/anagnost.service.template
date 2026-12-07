@@ -1,5 +1,5 @@
 [Unit]
-Description=Kokoro Speak TTS daemon (Mac-like speak selection)
+Description=Anagnost TTS daemon (Mac-like speak selection)
 After=default.target
 
 [Service]

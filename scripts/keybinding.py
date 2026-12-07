@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Add or remove the Ctrl+Escape GNOME custom keybinding for speak-selection.
+"""Add or remove the Ctrl+Escape GNOME custom keybinding for anagnost.
 
 Stdlib only (runs on system python3). Read-modify-writes the
 custom-keybindings gsettings list; safe to run repeatedly.
 
 Usage:
-  keybinding.py add /path/to/speak-selection
+  keybinding.py add /path/to/anagnost
   keybinding.py remove
 """
 
@@ -18,9 +18,9 @@ import sys
 SCHEMA = "org.gnome.settings-daemon.plugins.media-keys"
 KEY_SCHEMA = "org.gnome.settings-daemon.plugins.media-keys.custom-keybinding"
 PATH_BASE = "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings"
-NAME = "Speak Selection (Kokoro)"
+NAME = "Anagnost"
 BINDING = "<Ctrl>Escape"
-COMMAND_MARKER = "speak-selection"
+COMMAND_MARKER = "anagnost"
 
 
 def gsettings(*args: str) -> str:
@@ -91,7 +91,7 @@ def remove() -> None:
 
 if __name__ == "__main__":
     if len(sys.argv) == 2 and sys.argv[1] == "add":
-        print("usage: keybinding.py add /path/to/speak-selection", file=sys.stderr)
+        print("usage: keybinding.py add /path/to/anagnost", file=sys.stderr)
         sys.exit(2)
     if len(sys.argv) == 3 and sys.argv[1] == "add":
         add(sys.argv[2])

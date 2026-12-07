@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kokoro Speak daemon — sentence-level TTS with persistent audio.
+"""Anagnost daemon — sentence-level TTS with persistent audio.
 
 Design notes:
 - synthesis always runs at speed 1.0; playback speed is applied by the
@@ -48,9 +48,9 @@ from .config import (
 from .hardware import HardwareInfo, VRAMCache
 
 RUNTIME = Path(os.environ.get("XDG_RUNTIME_DIR", "/tmp"))
-SOCKET_PATH = RUNTIME / "kokoro-speak.sock"
-UI_SOCKET_PATH = RUNTIME / "kokoro-speak-ui.sock"
-LOCK_PATH = RUNTIME / "kokoro-speak.lock"
+SOCKET_PATH = RUNTIME / "anagnost.sock"
+UI_SOCKET_PATH = RUNTIME / "anagnost-ui.sock"
+LOCK_PATH = RUNTIME / "anagnost.lock"
 CONTROL_UI = Path(__file__).resolve().parent / "control_ui.py"
 
 PARAGRAPH_PAUSE_MS = 450
@@ -706,7 +706,7 @@ def schedule_ui(action: str) -> None:
                 env = os.environ.copy()
                 if not env.get("DISPLAY") and not env.get("WAYLAND_DISPLAY"):
                     env.update(_session_display_env())
-                log_f = Path("/tmp/kokoro-speak-ui.log").open("a", encoding="utf-8")
+                log_f = Path("/tmp/anagnost-ui.log").open("a", encoding="utf-8")
                 _ui_proc = subprocess.Popen(
                     ["/usr/bin/python3", str(CONTROL_UI)],
                     stdout=log_f,
@@ -718,7 +718,7 @@ def schedule_ui(action: str) -> None:
                 if _ui_proc.poll() is not None:
                     print(
                         f"UI exited early code={_ui_proc.returncode} "
-                        "(see /tmp/kokoro-speak-ui.log)",
+                        "(see /tmp/anagnost-ui.log)",
                         flush=True,
                     )
                     _ui_proc = None
@@ -830,7 +830,7 @@ def acquire_single_instance() -> None:
     try:
         fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError:
-        print("Another kokoro-speak daemon holds the lock; exiting.", file=sys.stderr)
+        print("Another anagnost daemon holds the lock; exiting.", file=sys.stderr)
         sys.exit(1)
     # Keep the fd open for the process lifetime
     globals()["_lock_fd"] = fd
@@ -857,7 +857,7 @@ def main() -> int:
         print(f"onnxruntime import failed: {exc}", file=sys.stderr)
         return 1
 
-    print(f"kokoro-speak {__version__} starting", flush=True)
+    print(f"anagnost {__version__} starting", flush=True)
     print(f"hardware: {hw.summary()}", flush=True)
     print(f"providers: {hw.onnx_providers}", flush=True)
     print(f"profile: {_profile}", flush=True)

@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""speak-selection — the hotkey client. Stdlib only; runs on system python3.
+"""anagnost — the hotkey client. Stdlib only; runs on system python3.
 
 Daily use needs nothing but the hotkey: if the daemon isn't running, this
 starts it via systemd and speaks anyway. Only if that fails do you get a
 notification. CLI subcommands are optional power-user tooling.
 
 Usage:
-  speak-selection [toggle]   speak highlighted text / stop  (the hotkey)
-  speak-selection stop|pause
-  speak-selection status     human-readable daemon status
-  speak-selection ui         show the control bar
-  speak-selection calibrate  re-benchmark this machine (RTF, backend, arena)
-  echo "text" | speak-selection speak   (scripting/testing)
+  anagnost [toggle]   speak highlighted text / stop  (the hotkey)
+  anagnost stop|pause
+  anagnost status     human-readable daemon status
+  anagnost ui         show the control bar
+  anagnost calibrate  re-benchmark this machine (RTF, backend, arena)
+  echo "text" | anagnost speak   (scripting/testing)
 """
 
 from __future__ import annotations
@@ -25,14 +25,14 @@ import sys
 from pathlib import Path
 
 RUNTIME = Path(os.environ.get("XDG_RUNTIME_DIR", "/tmp"))
-SOCKET = RUNTIME / "kokoro-speak.sock"
-UNIT = "kokoro-speak.service"
+SOCKET = RUNTIME / "anagnost.sock"
+UNIT = "anagnost.service"
 
 
 def notify(title: str, body: str = "") -> None:
     if shutil.which("notify-send"):
         subprocess.run(
-            ["notify-send", "-a", "Speak Selection", "-t", "2000", title, body],
+            ["notify-send", "-a", "Anagnost", "-t", "2000", title, body],
             check=False,
         )
 
@@ -83,7 +83,7 @@ def ensure_daemon() -> None:
         _sleep(0.1)
     notify(
         "Speak Selection isn't starting",
-        "Run: journalctl --user -u kokoro-speak -n 50",
+        "Run: journalctl --user -u anagnost -n 50",
     )
     sys.exit(1)
 
@@ -200,7 +200,7 @@ def main() -> int:
     if cmd in ("faster", "slower", "skip_forward", "skip_back"):
         resp = send({"cmd": cmd})
         if cmd in ("faster", "slower") and resp.get("speed"):
-            notify("Speak Selection", f"Speed {resp['speed']:.2f}x")
+            notify("Anagnost", f"Speed {resp['speed']:.2f}x")
         return 0
 
     if cmd in ("speak", "toggle", ""):
@@ -213,15 +213,15 @@ def main() -> int:
             st = send({"cmd": "status"}, timeout=5)
             if st.get("busy"):
                 send({"cmd": "stop"})
-                notify("Speak Selection", "Stopped")
+                notify("Anagnost", "Stopped")
                 return 0
-            notify("Speak Selection", "No text selected")
+            notify("Anagnost", "No text selected")
             return 0
         resp = send({"cmd": "toggle", "text": text})
         if resp.get("action") == "stopped":
-            notify("Speak Selection", "Stopped")
+            notify("Anagnost", "Stopped")
         elif not resp.get("ok"):
-            notify("Speak Selection", f"Error: {resp.get('error', 'unknown')}")
+            notify("Anagnost", f"Error: {resp.get('error', 'unknown')}")
             return 1
         return 0
 

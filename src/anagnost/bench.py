@@ -1,8 +1,8 @@
 """Self-calibration: benchmark synthesis backends on this machine, pick the
-fastest, and write ~/.config/kokoro-speak/auto.toml.
+fastest, and write ~/.config/anagnost/auto.toml.
 
-Runs inside the daemon (`speak-selection calibrate`) or standalone:
-    python -m kokoro_speak.bench
+Runs inside the daemon (`anagnost calibrate`) or standalone:
+    python -m anagnost.bench
 
 Matrix:
 - cpu-fp32 at several thread counts (thread count is the biggest CPU factor)
@@ -30,7 +30,7 @@ from .config import (
 from .hardware import HardwareInfo, gpu_free_vram_mb
 
 PROBES = [
-    "Hello! This is Kokoro Speak.",
+    "Hello! This is Anagnost.",
     "The quick brown fox jumps over the lazy dog while the evening crowd "
     "gathers near the riverbank to watch the fireworks.",
     "Calibration measures how long synthesis takes relative to the audio it "

@@ -13,8 +13,8 @@ import tomllib
 from pathlib import Path
 
 HOME = Path.home()
-SHARE = Path(os.environ.get("KOKORO_SPEAK_HOME", HOME / ".local/share/kokoro-speak"))
-CONFIG_DIR = HOME / ".config/kokoro-speak"
+SHARE = Path(os.environ.get("ANAGNOST_HOME", HOME / ".local/share/anagnost"))
+CONFIG_DIR = HOME / ".config/anagnost"
 CONFIG_PATH = CONFIG_DIR / "config.toml"
 AUTO_PATH = CONFIG_DIR / "auto.toml"
 
@@ -75,7 +75,7 @@ def load_user_config() -> dict:
 def save_user_config(cfg: dict) -> None:
     CONFIG_DIR.mkdir(parents=True, exist_ok=True)
     CONFIG_PATH.write_text(
-        "# Kokoro Speak — user preferences (the control bar edits this too)\n\n"
+        "# Anagnost — user preferences (the control bar edits this too)\n\n"
         f'voice = "{cfg["voice"]}"\n'
         f"speed = {float(cfg['speed']):.2f}\n"
         f'lang = "{cfg["lang"]}"\n'
@@ -101,7 +101,7 @@ def save_auto_profile(profile: dict) -> None:
     CONFIG_DIR.mkdir(parents=True, exist_ok=True)
     order = ", ".join(f'"{b}"' for b in profile["backend_order"])
     AUTO_PATH.write_text(
-        "# Kokoro Speak — machine profile. Written by `speak-selection calibrate`.\n"
+        "# Anagnost — machine profile. Written by `anagnost calibrate`.\n"
         "# Hand-edits are overwritten on the next calibration.\n\n"
         f"backend_order = [{order}]  # measured fastest-first\n"
         f"cpu_threads = {int(profile['cpu_threads'])}\n"

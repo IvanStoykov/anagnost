@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# Launch the Kokoro Speak daemon from this repo, with CUDA libraries from the
+# Launch the Anagnost daemon from this repo, with CUDA libraries from the
 # venv's NVIDIA wheels on LD_LIBRARY_PATH (onnxruntime-gpu needs libcudart;
 # without this the import fails — the old nohup launch path died exactly so).
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-SHARE="${KOKORO_SPEAK_HOME:-${HOME}/.local/share/kokoro-speak}"
+SHARE="${ANAGNOST_HOME:-${HOME}/.local/share/anagnost}"
 VENV="${SHARE}/.venv"
 PY="${VENV}/bin/python"
 
 if [[ ! -x "${PY}" ]]; then
-  echo "kokoro-speak: venv missing at ${VENV} — run install.sh" >&2
+  echo "anagnost: venv missing at ${VENV} — run install.sh" >&2
   exit 1
 fi
 
@@ -25,5 +25,5 @@ fi
 
 export PYTHONPATH="${REPO}/src${PYTHONPATH:+:${PYTHONPATH}}"
 export PYTHONUNBUFFERED=1
-# KOKORO_FORCE_CPU=1 skips CUDA entirely (debugging)
-exec "${PY}" -m kokoro_speak.daemon
+# ANAGNOST_FORCE_CPU=1 skips CUDA entirely (debugging)
+exec "${PY}" -m anagnost.daemon

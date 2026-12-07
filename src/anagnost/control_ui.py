@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Floating Mac-like speech control bar for Kokoro Speak.
+"""Floating Mac-like speech control bar for Anagnost.
 
 Runs on the system python3 (needs python3-gi / GTK3). All controls act on
 the playhead: speed is a live playback-stretch (instant, no gap), skips are
@@ -22,8 +22,8 @@ gi.require_version("Gdk", "3.0")
 from gi.repository import Gdk, GLib, Gtk, Pango  # noqa: E402
 
 RUNTIME = Path(os.environ.get("XDG_RUNTIME_DIR", "/tmp"))
-DAEMON_SOCK = RUNTIME / "kokoro-speak.sock"
-UI_SOCK = RUNTIME / "kokoro-speak-ui.sock"
+DAEMON_SOCK = RUNTIME / "anagnost.sock"
+UI_SOCK = RUNTIME / "anagnost-ui.sock"
 
 
 def daemon_cmd(msg: dict, timeout: float = 2.0) -> dict:

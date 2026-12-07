@@ -1,7 +1,7 @@
 [project]
-name = "kokoro-speak"
+name = "anagnost"
 version = "1.0.0"
-description = "Mac-like speak-selection for Linux, powered by Kokoro-82M ONNX"
+description = "Anagnost — reads highlighted text aloud. Local TTS, zero cloud, self-tuning daemon. Like macOS speak-selection."
 readme = "README.md"
 requires-python = ">=3.10,<3.14"
 license = { text = "MIT" }
@@ -26,4 +26,4 @@ cuda = [
 cpu = ["onnxruntime==1.27.0"]
 
 [project.scripts]
-speak-selection = "kokoro_speak.client:main"
+anagnost = "anagnost.client:main"

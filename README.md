@@ -1,14 +1,18 @@
-# Kokoro Speak
+# Anagnost
 
-Mac-like **speak selection** for Linux, powered by local [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) ONNX inference. Highlight text anywhere, press **Ctrl+Escape**, and it reads — press again to stop. A floating bar gives you pause, sentence skip, speed, and voice.
+*A digital anagnost (reader): reads highlighted text aloud.*
 
-No cloud, no API keys, no service management. The daemon self-heals, auto-starts on the hotkey if it's ever down, and benchmarks your machine at install to pick the fastest way to run.
+Like macOS anagnost, for Linux: highlight text anywhere, press **Ctrl+Escape**, and hear it read — press again to stop. A floating control bar gives you pause, sentence skip, speed, and voice.
+
+Named for the Orthodox *anagnostes* — the reader whose whole office is proclaiming the lessons aloud to the people. This project is that office, rendered in software.
+
+No cloud, no API keys, no service management. The daemon self-heals, auto-starts on the hotkey if it's ever down, and benchmarks your machine at install to pick the fastest way to run. The synthesis engine is [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) via [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx) — fully local. The engine is swappable; the name is not.
 
 ## Quickstart
 
 ```bash
-git clone <this repo>
-cd kokoro-speak
+git clone https://github.com/IvanStoykov/anagnost.git
+cd anagnost
 ./install.sh
 ```
 
@@ -20,12 +24,12 @@ To remove everything: `./uninstall.sh` (`--keep-models` skips re-downloading lat
 
 ## What the benchmark tunes
 
-`install.sh` (or `speak-selection calibrate` anytime — after a GPU/driver change, say) measures real-time factor (RTF) for:
+`install.sh` (or `anagnost calibrate` anytime — after a GPU/driver change, say) measures real-time factor (RTF) for:
 
 - **CUDA fp16** (NVIDIA only) — with the VRAM arena sized from what your GPU actually has free, then stress-tested with long passages so it can't OOM mid-read
 - **CPU fp32** at 2/4/6/8 threads — picks your best thread count
 
-The winner and measurements land in `~/.config/kokoro-speak/auto.toml`. On an RTX 4060 laptop: RTF ~0.04 (25x real-time), first audio in ~0.1s. On a modern CPU: RTF ~0.3, first audio in ~0.5s.
+The winner and measurements land in `~/.config/anagnost/auto.toml`. On an RTX 4060 laptop: RTF ~0.04 (25x real-time), first audio in ~0.1s. On a modern CPU: RTF ~0.3, first audio in ~0.5s.
 
 If the GPU is busy when you speak (a local LLM owns the VRAM), the daemon falls back to CPU mid-sentence without dropping a word, and upgrades back to CUDA when VRAM is healthy again.
 
@@ -43,13 +47,13 @@ If the GPU is busy when you speak (a local LLM owns the VRAM), the daemon falls 
 |---|---|
 | Speak / stop | **Ctrl+Escape** with text highlighted |
 | Pause, skip sentence, speed, voice | the floating control bar |
-| `speak-selection status` | backend, RTF, voice, speed |
-| `speak-selection calibrate` | re-benchmark this machine |
-| `echo "hi" \| speak-selection speak` | script it |
+| `anagnost status` | backend, RTF, voice, speed |
+| `anagnost calibrate` | re-benchmark this machine |
+| `echo "hi" \| anagnost speak` | script it |
 
 ### Config
 
-`~/.config/kokoro-speak/config.toml` (the control bar edits this too):
+`~/.config/anagnost/config.toml` (the control bar edits this too):
 
 ```toml
 voice = "af_heart"   # af_heart ≈ macOS Samantha, am_adam ≈ Alex, bm_george ≈ Daniel, bf_emma ≈ Serena
@@ -65,9 +69,9 @@ show_controls = true
 Everything should self-heal: the hotkey starts the daemon if it's down, the service restarts it if it crashes, CUDA failures fall back to CPU automatically. If something's still wrong:
 
 ```bash
-journalctl --user -u kokoro-speak -n 50   # daemon logs
-speak-selection status                    # backend + measured RTF
-speak-selection calibrate                 # re-tune after hardware changes
+journalctl --user -u anagnost -n 50   # daemon logs
+anagnost status                       # backend + measured RTF
+anagnost calibrate                     # re-tune after hardware changes
 ```
 
 ## Requirements

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Kokoro Speak remover.
+# Anagnost remover.
 #
 #   ./uninstall.sh                    remove everything (models too)
 #   ./uninstall.sh --keep-models      keep the ~600MB model download
@@ -7,10 +7,10 @@
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SHARE="${KOKORO_SPEAK_HOME:-${HOME}/.local/share/kokoro-speak}"
-CONFIG_DIR="${HOME}/.config/kokoro-speak"
+SHARE="${ANAGNOST_HOME:-${HOME}/.local/share/anagnost}"
+CONFIG_DIR="${HOME}/.config/anagnost"
 BIN_DIR="${HOME}/.local/bin"
-UNIT="${HOME}/.config/systemd/user/kokoro-speak.service"
+UNIT="${HOME}/.config/systemd/user/anagnost.service"
 
 KEEP_MODELS=0
 KEEP_CONFIG=0
@@ -26,7 +26,7 @@ done
 log() { printf '\033[1;34m==>\033[0m %s\n' "$*"; }
 
 log "stopping service"
-systemctl --user disable --now kokoro-speak.service 2>/dev/null || true
+systemctl --user disable --now anagnost.service 2>/dev/null || true
 rm -f "$UNIT"
 systemctl --user daemon-reload
 
@@ -34,7 +34,7 @@ log "removing keybinding"
 /usr/bin/python3 "${REPO}/scripts/keybinding.py" remove || true
 
 log "removing client"
-rm -f "${BIN_DIR}/speak-selection"
+rm -f "${BIN_DIR}/anagnost"
 
 WP_CONF="${HOME}/.config/wireplumber/wireplumber.conf.d/50-disable-suspension.conf"
 if [[ -f "$WP_CONF" ]] && cmp -s "${REPO}/wireplumber/50-disable-suspension.conf" "$WP_CONF"; then
@@ -56,6 +56,6 @@ if [[ "$KEEP_CONFIG" == 0 ]]; then
   rm -rf "$CONFIG_DIR"
 fi
 
-rm -f "${XDG_RUNTIME_DIR:-/tmp}"/kokoro-speak*.sock "${XDG_RUNTIME_DIR:-/tmp}"/kokoro-speak.lock 2>/dev/null || true
+rm -f "${XDG_RUNTIME_DIR:-/tmp}"/anagnost*.sock "${XDG_RUNTIME_DIR:-/tmp}"/anagnost.lock 2>/dev/null || true
 
 log "done. The repo at ${REPO} can be deleted manually."
