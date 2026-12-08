@@ -12,7 +12,6 @@ set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SHARE="${ANAGNOST_HOME:-${HOME}/.local/share/anagnost}"
-CONFIG_DIR="${HOME}/.config/anagnost"
 BIN_DIR="${HOME}/.local/bin"
 UNIT_DIR="${HOME}/.config/systemd/user"
 UNIT="anagnost.service"

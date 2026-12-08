@@ -20,7 +20,8 @@ while IFS= read -r d; do
   lib_dirs+=("$d")
 done < <(find "${SITE}/nvidia" -type d -name lib 2>/dev/null | sort)
 if ((${#lib_dirs[@]})); then
-  export LD_LIBRARY_PATH="$(IFS=:; echo "${lib_dirs[*]}")${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
+  nvidia_libs="$(IFS=:; echo "${lib_dirs[*]}")"
+  export LD_LIBRARY_PATH="${nvidia_libs}${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
 fi
 
 export PYTHONPATH="${REPO}/src${PYTHONPATH:+:${PYTHONPATH}}"
